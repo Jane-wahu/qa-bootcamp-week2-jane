@@ -22,8 +22,9 @@ test('search for pliers shows only products with pliers in the name', async ({ p
 test('invalid login shows an error message', async ({ page }) => {
   await page.goto('/auth/login');
   await page.getByLabel('Email address').fill('wrong@example.com');
-  await page.getByLabel('Password', { exact: false }).first().fill('wrongpassword');
+  await page.getByLabel(/^Password/).fill('wrongpassword');
   await page.getByRole('button', { name: 'Login' }).click();
 
   await expect(page.getByText('Invalid email or password')).toBeVisible();
+  await expect(page).toHaveURL(/\/auth\/login/);
 });
