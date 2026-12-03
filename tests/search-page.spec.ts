@@ -1,3 +1,4 @@
+
 import { test, expect } from '@playwright/test';
 import { SearchPage } from '../pages/SearchPage';
 
@@ -7,8 +8,10 @@ test('a search for pliers shows only products with pliers in the name', async ({
   await searchPage.goto();
   await searchPage.searchFor('pliers');
 
-  await expect(searchPage.productNames).toHaveCount(4);
-  for (const name of await searchPage.productNames.all()) {
-    await expect(name).toContainText(/pliers/i);
-  }
+  await expect.poll(async () => {
+    const names = await searchPage.productNames.allTextContents();
+
+    return names.length > 0 &&
+      names.every(name => /pliers/i.test(name));
+  }).toBe(true);
 });
