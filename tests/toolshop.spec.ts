@@ -25,6 +25,10 @@ test('invalid login shows an error message', async ({ page }) => {
   await page.getByLabel(/^Password/).fill('wrongpassword');
   await page.getByRole('button', { name: 'Login' }).click();
 
-  await expect(page.getByText('Invalid email or password')).toBeVisible();
+  // Use the error locator verified in Developer Tools.
+  const loginError = page.locator('[data-test="login-error"]');
+  await expect(loginError).toBeVisible();
+  await expect(loginError).toHaveText('Invalid email or password');
+
   await expect(page).toHaveURL(/\/auth\/login/);
 });
