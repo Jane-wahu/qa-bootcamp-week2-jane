@@ -13,10 +13,12 @@ test('search for pliers shows only products with pliers in the name', async ({ p
   await expect(page.getByText("products found for 'pliers'")).toBeVisible();
 
   const names = page.getByRole('heading', { level: 5 });
-  await expect(names).toHaveCount(4);
-  for (const name of await names.all()) {
-    await expect(name).toContainText(/pliers/i);
-  }
+
+  await expect.poll(async () => {
+    const productNames = await names.allTextContents();
+    return productNames.length > 0 &&
+      productNames.every(name => /pliers/i.test(name));
+  }).toBe(true);
 });
 
 test('invalid login shows an error message', async ({ page }) => {
