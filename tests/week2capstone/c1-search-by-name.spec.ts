@@ -10,6 +10,6 @@ test('C1 Search by name: a search for "pliers" shows only products with "pliers"
   // At least one product must show, so the test can't pass with an empty list
   await expect(searchPage.productNames.first()).toBeVisible();
 
-  // No product name may be missing "pliers". This retries until the results have loaded.
+  // No product name may be missing "pliers"
   await expect(searchPage.productNames.filter({ hasNotText: /pliers/i })).toHaveCount(0);
 });

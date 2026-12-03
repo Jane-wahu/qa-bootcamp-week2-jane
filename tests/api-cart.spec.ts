@@ -6,11 +6,15 @@ const headers = { Accept: 'application/json', 'Content-Type': 'application/json'
 // The id of any cart a test creates, so afterEach can delete it
 let cartId: string | undefined;
 
-// Runs after every test, even if the test failed, so no cart is left behind
+// Runs after every test and checks whether cart cleanup succeeds
 test.afterEach(async ({ request }) => {
   if (cartId) {
-    await request.delete(`${API}/carts/${cartId}`, { headers });
-    cartId = undefined;
+    try {
+      const response = await request.delete(`${API}/carts/${cartId}`, { headers });
+      expect([200, 204]).toContain(response.status());
+    } finally {
+      cartId = undefined;
+    }
   }
 });
 
